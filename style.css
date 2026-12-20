@@ -13,23 +13,26 @@ h1,h2,h3,p,figure,pre{margin:0}
 img,video{display:block;max-width:100%}
 :focus-visible{outline:3px solid #a587ff;outline-offset:4px}
 header{isolation:isolate;background:radial-gradient(ellipse at 37% 14%,#31204e,transparent 57%),#160f26;position:relative;overflow:hidden;display:grid;align-items:center;min-height:clamp(630px,46vw,790px);color:white}
-.spotlight{grid-area:1/1;width:min(40%,648px);margin:36px 0 36px 53%}
+.spotlight{grid-area:1/1;width:min(45%,760px);margin:36px 0 36px 51%}
 .spinOverlay{overflow:hidden;border-radius:16px;background:#231b36;box-shadow:0 10px 40px #0b05192b}
-#penSpin{width:100%;height:auto;max-height:none;aspect-ratio:6/5}
+#penSpin{width:100%;height:auto;max-height:none;aspect-ratio:16/9}
+#penSpin:fullscreen{height:100%;object-fit:contain;background:black}
 .playback{display:flex;align-items:center;gap:14px;margin:13px 0;font-size:.95rem}
 .playback strong{font-weight:550;white-space:nowrap}
-#motion{flex:none;width:36px;height:36px;border:1px solid #ffffff52;border-radius:50%;background:#ffffff0a}
-#motion:hover{background:#ffffff21}
+.playback button{flex:none;width:36px;height:36px;border:1px solid #ffffff52;border-radius:50%;background:#ffffff0a}
+.playback button:hover{background:#ffffff21}
 #motion svg{width:15px}
+#spinSound,#spinFull{background:transparent;border:0;width:28px;height:36px;font-size:1.05rem}
+#spinSound:hover,#spinFull:hover{color:var(--mint)}
+@media(max-width:470px),(min-width:861px) and (max-width:1010px){.playback strong{display:none}}
 #spinTime{flex:1;min-width:0;height:28px;margin:0;appearance:none;cursor:ew-resize;background:linear-gradient(to right,var(--mint) var(--played,0%),#ffffff38 0) center/100% 4px no-repeat}
 #spinTime::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--mint)}
 #spinTime::-moz-range-thumb{width:13px;height:13px;border:none;border-radius:50%;background:var(--mint)}
-#spinFrame{color:var(--mint);font:550 .86rem ui-monospace,monospace;letter-spacing:.04em}
+#spinClock{color:var(--mint);font:550 .8rem ui-monospace,monospace;white-space:nowrap}
 .strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.55vw,10px)}
-.sample{position:relative;aspect-ratio:6/5;overflow:hidden;border-radius:7px;isolation:isolate;background:#241936}
-.sample:before{content:'';inset:0;position:absolute;background:linear-gradient(#1d103541,#180d3188),var(--photo) center 39.117647% / 100% auto no-repeat;z-index:-1;filter:saturate(.72) brightness(.8)}
+.sample{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:7px;isolation:isolate;background:#241936}
 .sample img{position:absolute;width:100%;height:100%;inset:0}
-.sample:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 61%,#120923cc);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff30}
+.sample:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 54%,#090519dc);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff30}
 .sample:is(:hover,[aria-current=true]):after{box-shadow:inset 0 0 0 2px var(--mint)}
 .sample span{position:absolute;z-index:1;left:9%;bottom:9%;color:white;font:550 clamp(.56rem,.8vw,.72rem)/1 ui-monospace,monospace;letter-spacing:.04em;text-shadow:0 1px 3px #03152e}
 .banner{grid-area:1/1;margin-left:max(5vw,calc(50vw - 755px));margin-right:51%;padding:48px 0;max-width:704px}
@@ -140,9 +143,10 @@ header{padding-bottom:36px}
 h1{font-size:clamp(3.5rem,14vw,5.6rem)}
 header h2{font-size:clamp(1.49rem,5vw,2.3rem)}
 .byline{margin:24px 0}
-.spotlight{grid-area:auto;width:88%;max-width:648px;margin:0 auto}
+.spotlight{grid-area:auto;width:88%;max-width:760px;margin:0 auto}
 .playback{gap:10px;font-size:.89rem;margin:10px 0}
 .sample{border-radius:5px}
+@media(max-width:570px){.sample{aspect-ratio:1.23}.sample img{object-fit:contain;background:#060c15}.sample span{font-size:.54rem}.playback{gap:7px}}
 .overview{margin-top:24px}
 .brief{align-items:baseline;gap:16px;font-size:1rem}
 .contributions{grid-template-columns:1fr;gap:20px;padding-bottom:28px;margin-top:28px}

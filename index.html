@@ -7,8 +7,8 @@
 <meta name="description" content="Explore interactive 4D hand–object reconstructions from a single RGB video, with research from Nanjing University and Huawei.">
 <link rel="icon" href="mark.svg?v=10">
 <link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
-<script src="app.js?v=12" defer></script>
+<link rel="stylesheet" href="style.css?v=14">
+<script src="app.js?v=14" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -18,6 +18,8 @@
 <symbol id="cite" viewBox="0 0 24 24"><path d="M10 5H4v8h4q0 4-4 5v2q6-1 6-8ZM21 5h-6v8h4q0 4-4 5v2q6-1 6-8Z"/></symbol>
 <symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(-25 12 12)"/><ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(-25 12 12)"/></symbol>
 <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 .5 6"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
@@ -44,21 +46,23 @@
 </div>
 <figure class="spotlight" aria-label="Pen spin">
 <div class="spinOverlay">
-<video id="penSpin" muted playsinline loop preload="metadata" width="648" height="540" poster="media/pen-spin.webp?v=13" src="media/pen-spin.mp4?v=13" aria-label="Pen spin. The reconstructed hand and pen are overlaid on the original RGB video."></video>
+<video id="penSpin" muted playsinline loop preload="metadata" width="1920" height="1080" poster="media/pen-spin.webp?v=14" src="media/pen-spin.mp4?v=14" aria-label="Pen spinning with HOI-GPT. Footage, hand reconstruction, contact points and pen trajectories."></video>
 </div>
 <div class="playback">
 <button id="motion" aria-label="Play pen spin" title="Play pen spin"><svg><use href="#play"/></svg></button>
 <strong>Pen spin</strong>
-<input id="spinTime" aria-label="Pen spin video position" type="range" min="0" max="143" value="0" step="1">
-<span id="spinFrame" aria-hidden="true">F000</span>
+<input id="spinTime" aria-label="Pen spin video position" type="range" min="0" max="37.333" value="0" step="0.01">
+<span id="spinClock" aria-hidden="true">0:00 / 0:37</span>
+<button id="spinSound" aria-label="Unmute pen spin" title="Unmute pen spin"><svg><use href="#silent"/></svg></button>
+<button id="spinFull" aria-label="Full screen" title="Full screen"><svg><use href="#expand"/></svg></button>
 </div>
-<div class="strip pen" role="group" aria-label="Inspect pen spin keyframes">
-<button class="sample" data-frame="0" aria-label="View source frame 0" style="--photo:url(media/time/pen-000.jpg)"><img src="media/time/pen-000.webp" alt=""><span>F000</span></button>
-<button class="sample" data-frame="30" aria-label="View source frame 30" style="--photo:url(media/time/pen-030.jpg)"><img src="media/time/pen-030.webp" alt=""><span>F030</span></button>
-<button class="sample" data-frame="33" aria-label="View source frame 33" style="--photo:url(media/time/pen-033.jpg)"><img src="media/time/pen-033.webp?v=13" alt=""><span>F033</span></button>
-<button class="sample" data-frame="35" aria-label="View source frame 35" style="--photo:url(media/time/pen-035.jpg)"><img src="media/time/pen-035.webp?v=13" alt=""><span>F035</span></button>
-<button class="sample" data-frame="38" aria-label="View source frame 38" style="--photo:url(media/time/pen-038.jpg)"><img src="media/time/pen-038.webp?v=13" alt=""><span>F038</span></button>
-<button class="sample" data-frame="61" aria-label="View source frame 61" style="--photo:url(media/time/pen-061.jpg)"><img src="media/time/pen-061.webp" alt=""><span>F061</span></button>
+<div class="strip pen" role="group" aria-label="Pen spin highlights">
+<button class="sample" data-time="0" aria-label="Input footage at 0 seconds" title="Input footage"><img src="media/time/spin-0.webp" alt=""><span>0:00</span></button>
+<button class="sample" data-time="7" aria-label="Slow motion at 7 seconds" title="Slow motion"><img src="media/time/spin-7.webp" alt=""><span>0:07</span></button>
+<button class="sample" data-time="14" aria-label="Four views at 14 seconds" title="Four views"><img src="media/time/spin-14.webp" alt=""><span>0:14</span></button>
+<button class="sample" data-time="19" aria-label="Index finger rotation at 19 seconds" title="Index finger rotation"><img src="media/time/spin-19.webp" alt=""><span>0:19</span></button>
+<button class="sample" data-time="22" aria-label="Contact transfer at 22 seconds" title="Contact transfer"><img src="media/time/spin-22.webp" alt=""><span>0:22</span></button>
+<button class="sample" data-time="32" aria-label="Pen trajectories at 32 seconds" title="Pen trajectories"><img src="media/time/spin-32.webp" alt=""><span>0:32</span></button>
 </div>
 </figure>
 </header>
