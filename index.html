@@ -7,7 +7,7 @@
 <meta name="description" content="Explore interactive 4D hand–object reconstructions from a single RGB video, with research from Nanjing University and Huawei.">
 <link rel="icon" href="mark.svg?v=10">
 <link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script src="app.js?v=12" defer></script>
 </head>
 <body>
@@ -43,9 +43,8 @@
 </div>
 </div>
 <figure class="spotlight" aria-label="Pen spin">
-<div class="comparison">
-<video id="penSpin" muted playsinline loop preload="metadata" width="1000" height="580" poster="media/pen-spin.webp" src="media/pen-spin.mp4" aria-label="Pen spin. Input video on the left and HOI-GPT reconstruction on the right."></video>
-<span>Input RGB</span><span>HOI-GPT</span>
+<div class="spinOverlay">
+<video id="penSpin" muted playsinline loop preload="metadata" width="648" height="540" poster="media/pen-spin.webp?v=13" src="media/pen-spin.mp4?v=13" aria-label="Pen spin. The reconstructed hand and pen are overlaid on the original RGB video."></video>
 </div>
 <div class="playback">
 <button id="motion" aria-label="Play pen spin" title="Play pen spin"><svg><use href="#play"/></svg></button>
@@ -56,9 +55,9 @@
 <div class="strip pen" role="group" aria-label="Inspect pen spin keyframes">
 <button class="sample" data-frame="0" aria-label="View source frame 0" style="--photo:url(media/time/pen-000.jpg)"><img src="media/time/pen-000.webp" alt=""><span>F000</span></button>
 <button class="sample" data-frame="30" aria-label="View source frame 30" style="--photo:url(media/time/pen-030.jpg)"><img src="media/time/pen-030.webp" alt=""><span>F030</span></button>
-<button class="sample" data-frame="33" aria-label="View source frame 33" style="--photo:url(media/time/pen-033.jpg)"><img src="media/time/pen-033.webp" alt=""><span>F033</span></button>
-<button class="sample" data-frame="35" aria-label="View source frame 35" style="--photo:url(media/time/pen-035.jpg)"><img src="media/time/pen-035.webp" alt=""><span>F035</span></button>
-<button class="sample" data-frame="38" aria-label="View source frame 38" style="--photo:url(media/time/pen-038.jpg)"><img src="media/time/pen-038.webp" alt=""><span>F038</span></button>
+<button class="sample" data-frame="33" aria-label="View source frame 33" style="--photo:url(media/time/pen-033.jpg)"><img src="media/time/pen-033.webp?v=13" alt=""><span>F033</span></button>
+<button class="sample" data-frame="35" aria-label="View source frame 35" style="--photo:url(media/time/pen-035.jpg)"><img src="media/time/pen-035.webp?v=13" alt=""><span>F035</span></button>
+<button class="sample" data-frame="38" aria-label="View source frame 38" style="--photo:url(media/time/pen-038.jpg)"><img src="media/time/pen-038.webp?v=13" alt=""><span>F038</span></button>
 <button class="sample" data-frame="61" aria-label="View source frame 61" style="--photo:url(media/time/pen-061.jpg)"><img src="media/time/pen-061.webp" alt=""><span>F061</span></button>
 </div>
 </figure>
