@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HOI-GPT — Agentic 4D Hand-Object Reconstruction</title>
 <meta name="description" content="Explore interactive 4D hand–object reconstructions from a single RGB video, with research from Nanjing University and Huawei.">
-<link rel="icon" href="mark.svg">
+<link rel="icon" href="mark.svg?v=10">
 <link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
-<script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script src="app.js?v=10" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -23,7 +23,6 @@
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
 <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
-<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12H2V7a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></symbol>
 </svg>
 
 <header id="top">
@@ -304,14 +303,14 @@
 </div>
 </div>
 <div class="banner">
-<h1>HOI-GPT</h1>
-<h2>Agentic 4D Hand-Object Reconstruction</h2>
+<span class="tag">Research preprint · arXiv 2612.11062</span>
+<h1>HOI-<span>GPT</span></h1>
+<h2>Agentic 4D <span>Hand-Object</span> Reconstruction</h2>
 <p class="intro">HOI-GPT reconstructs 4D interactions from a single RGB video, tracking 3D motion and changes in contact over time.</p>
-<ul>
-<li><svg><use href="#camera"/></svg><div>We introduce HOI-GPT, <strong>the first agent-directed framework</strong> that brings closed-loop multimodal reasoning into 4D HOI reconstruction with approximate object proxies.</div></li>
-<li><svg><use href="#cube"/></svg><div>We develop <strong>feedback-driven geometric correction</strong>, linking agentic diagnosis and targeted tool execution with outcome verification and iterative revision.</div></li>
-<li><svg><use href="#orbit"/></svg><div>We propose <strong>phase-adaptive temporal reconstruction</strong> that combines contact-preserving alignment during stable grasps with visual and contact-guided tracking during dynamic transitions.</div></li>
-</ul>
+<div class="byline">
+<div class="names"><span>Dinglong Fang<sup>1</sup></span><span>Jingcheng Zheng<sup>1</sup></span><span>Hao Zhu<sup>1</sup></span><span>Jiemin Fang<sup>2</sup></span><span>Xiao-Xiao Long<sup>1</sup></span></div>
+<div class="org"><span><sup>1</sup> Nanjing University</span><span><sup>2</sup> Huawei</span></div>
+</div>
 <div class="actions">
 <a href="https://arxiv.org/pdf/2612.11062" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Paper</a>
 <button id="watch"><svg><use href="#play"/></svg>Video</button>
@@ -319,20 +318,18 @@
 <a class="live" href="#interactive"><svg><use href="#cube"/></svg>Interactive 3D</a>
 </div>
 </div>
-<button id="motion" aria-label="Pause background" title="Pause background"><svg><use href="#pause"/></svg></button>
+<button id="motion" aria-label="Pause frame sequences" title="Pause frame sequences"><svg><use href="#pause"/></svg></button>
 </header>
 <main>
-<div class="byline">
-<div class="names"><span>Dinglong Fang<sup>1</sup></span><span>Jingcheng Zheng<sup>1</sup></span><span>Hao Zhu<sup>1</sup></span><span>Jiemin Fang<sup>2</sup></span><span>Xiao-Xiao Long<sup>1</sup></span></div>
-<div class="org"><span><sup>1</sup> Nanjing University</span><span><sup>2</sup> Huawei</span></div>
-<span class="tag">Research preprint</span>
+<div class="overview">
+<p class="brief"><strong>TL;DR</strong> <span>HOI-GPT uses <em>visual feedback</em> to correct a 3D grasp and track it as contact shifts between fingers.</span></p>
+<ol class="contributions" aria-label="Contributions">
+<li><div>We introduce HOI-GPT, <strong>the first agent-directed framework</strong> that brings closed-loop multimodal reasoning into 4D HOI reconstruction with approximate object proxies.</div></li>
+<li><div>We develop <strong>feedback-driven geometric correction</strong>, linking agentic diagnosis and targeted tool execution with outcome verification and iterative revision.</div></li>
+<li><div>We propose <strong>phase-adaptive temporal reconstruction</strong> that combines contact-preserving alignment during stable grasps with visual and contact-guided tracking during dynamic transitions.</div></li>
+</ol>
 </div>
 <div class="paper">
-<p class="brief"><strong>TL;DR</strong> HOI-GPT uses <em>visual feedback</em> to correct a 3D grasp and track it as contact shifts between fingers.</p>
-<figure class="teaser">
-<video src="media/teaser.mp4?v=3" muted playsinline poster="media/teaser.webp?v=3" aria-label="Input videos and reconstructions of pen, scissors, coin and card manipulation"></video>
-<button class="teaserToggle" title="Play examples" aria-label="Play examples"><svg><use href="#play"/></svg></button>
-</figure>
 <section><h2>Abstract</h2>
 <p>Reconstructing 4D hand-object interactions from monocular video remains challenging due to severe occlusions, motion blur, rapidly changing contact states, and imperfect object geometry. Existing methods often rely on predefined optimization objectives and stable-contact assumptions, making them vulnerable to ambiguous visual observations and highly dynamic interactions. We introduce HOI-GPT, the first agentic framework that places a multimodal agent directly in the loop of 4D hand-object interaction reconstruction. Unlike conventional pipelines that follow fixed optimization procedures, HOI-GPT reformulates reconstruction as an adaptive, feedback-driven process of reasoning, geometric correction, and verification. HOI-GPT integrates visual-geometric reasoning, feedback-driven reconstruction refinement, and phase-adaptive temporal tracking, enabling robust reconstruction even under dynamic contacts and imperfect object geometry. Experiments on DexYCB, HO3D-v3, and challenging in-the-wild videos demonstrate improved contact consistency and robustness to imperfect object geometry and highly dynamic manipulations.</p>
 </section>
