@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOI-GPT — Agentic 4D Hand-Object Reconstruction</title>
+<meta name="description" content="Explore interactive 4D hand–object reconstructions from a single RGB video, with research from Nanjing University and Huawei.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="app.js?v=4" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4a1.6 1.6 0 0 1 2.4-1.4l13.2 8a1.6 1.6 0 0 1 0 2.8l-13.2 8A1.6 1.6 0 0 1 5 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="cite" viewBox="0 0 24 24"><path d="M10 5H4v8h4q0 4-4 5v2q6-1 6-8ZM21 5h-6v8h4q0 4-4 5v2q6-1 6-8Z"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(-25 12 12)"/><ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(-25 12 12)"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 .5 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12H2V7a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></symbol>
+</svg>
+
+<header id="top">
+<div class="wall" aria-hidden="true">
+<div class="strip pen" style="--w:100.000000%;--x:0.000000%;--y:39.117647%">
+<div class="sample" style="--photo:url(media/time/pen-000.jpg)"><img src="media/time/pen-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/pen-030.jpg)"><img src="media/time/pen-030.webp" alt=""><span>F030</span></div>
+<div class="sample" style="--photo:url(media/time/pen-033.jpg)"><img src="media/time/pen-033.webp" alt=""><span>F033</span></div>
+<div class="sample" style="--photo:url(media/time/pen-035.jpg)"><img src="media/time/pen-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/pen-038.jpg)"><img src="media/time/pen-038.webp" alt=""><span>F038</span></div>
+<div class="sample" style="--photo:url(media/time/pen-061.jpg)"><img src="media/time/pen-061.webp" alt=""><span>F061</span></div>
+<div class="sample" style="--photo:url(media/time/pen-000.jpg)"><img src="media/time/pen-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/pen-030.jpg)"><img src="media/time/pen-030.webp" alt=""><span>F030</span></div>
+<div class="sample" style="--photo:url(media/time/pen-033.jpg)"><img src="media/time/pen-033.webp" alt=""><span>F033</span></div>
+<div class="sample" style="--photo:url(media/time/pen-035.jpg)"><img src="media/time/pen-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/pen-038.jpg)"><img src="media/time/pen-038.webp" alt=""><span>F038</span></div>
+<div class="sample" style="--photo:url(media/time/pen-061.jpg)"><img src="media/time/pen-061.webp" alt=""><span>F061</span></div>
+<div class="sample" style="--photo:url(media/time/pen-000.jpg)"><img src="media/time/pen-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/pen-030.jpg)"><img src="media/time/pen-030.webp" alt=""><span>F030</span></div>
+<div class="sample" style="--photo:url(media/time/pen-033.jpg)"><img src="media/time/pen-033.webp" alt=""><span>F033</span></div>
+<div class="sample" style="--photo:url(media/time/pen-035.jpg)"><img src="media/time/pen-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/pen-038.jpg)"><img src="media/time/pen-038.webp" alt=""><span>F038</span></div>
+<div class="sample" style="--photo:url(media/time/pen-061.jpg)"><img src="media/time/pen-061.webp" alt=""><span>F061</span></div>
+<div class="sample" style="--photo:url(media/time/pen-000.jpg)"><img src="media/time/pen-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/pen-030.jpg)"><img src="media/time/pen-030.webp" alt=""><span>F030</span></div>
+<div class="sample" style="--photo:url(media/time/pen-033.jpg)"><img src="media/time/pen-033.webp" alt=""><span>F033</span></div>
+<div class="sample" style="--photo:url(media/time/pen-035.jpg)"><img src="media/time/pen-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/pen-038.jpg)"><img src="media/time/pen-038.webp" alt=""><span>F038</span></div>
+<div class="sample" style="--photo:url(media/time/pen-061.jpg)"><img src="media/time/pen-061.webp" alt=""><span>F061</span></div>
+<div class="sample" style="--photo:url(media/time/pen-000.jpg)"><img src="media/time/pen-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/pen-030.jpg)"><img src="media/time/pen-030.webp" alt=""><span>F030</span></div>
+<div class="sample" style="--photo:url(media/time/pen-033.jpg)"><img src="media/time/pen-033.webp" alt=""><span>F033</span></div>
+<div class="sample" style="--photo:url(media/time/pen-035.jpg)"><img src="media/time/pen-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/pen-038.jpg)"><img src="media/time/pen-038.webp" alt=""><span>F038</span></div>
+<div class="sample" style="--photo:url(media/time/pen-061.jpg)"><img src="media/time/pen-061.webp" alt=""><span>F061</span></div>
+</div>
+<div class="strip ho3d_SM2" style="--w:142.222222%;--x:43.157895%;--y:55.238095%">
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-101.jpg)"><img src="media/time/ho3d_SM2-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-110.jpg)"><img src="media/time/ho3d_SM2-110.webp" alt=""><span>F110</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-124.jpg)"><img src="media/time/ho3d_SM2-124.webp" alt=""><span>F124</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-139.jpg)"><img src="media/time/ho3d_SM2-139.webp" alt=""><span>F139</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-151.jpg)"><img src="media/time/ho3d_SM2-151.webp" alt=""><span>F151</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-161.jpg)"><img src="media/time/ho3d_SM2-161.webp" alt=""><span>F161</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-172.jpg)"><img src="media/time/ho3d_SM2-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-193.jpg)"><img src="media/time/ho3d_SM2-193.webp" alt=""><span>F193</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-101.jpg)"><img src="media/time/ho3d_SM2-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-110.jpg)"><img src="media/time/ho3d_SM2-110.webp" alt=""><span>F110</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-124.jpg)"><img src="media/time/ho3d_SM2-124.webp" alt=""><span>F124</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-139.jpg)"><img src="media/time/ho3d_SM2-139.webp" alt=""><span>F139</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-151.jpg)"><img src="media/time/ho3d_SM2-151.webp" alt=""><span>F151</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-161.jpg)"><img src="media/time/ho3d_SM2-161.webp" alt=""><span>F161</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-172.jpg)"><img src="media/time/ho3d_SM2-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-193.jpg)"><img src="media/time/ho3d_SM2-193.webp" alt=""><span>F193</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-101.jpg)"><img src="media/time/ho3d_SM2-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-110.jpg)"><img src="media/time/ho3d_SM2-110.webp" alt=""><span>F110</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-124.jpg)"><img src="media/time/ho3d_SM2-124.webp" alt=""><span>F124</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-139.jpg)"><img src="media/time/ho3d_SM2-139.webp" alt=""><span>F139</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-151.jpg)"><img src="media/time/ho3d_SM2-151.webp" alt=""><span>F151</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-161.jpg)"><img src="media/time/ho3d_SM2-161.webp" alt=""><span>F161</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-172.jpg)"><img src="media/time/ho3d_SM2-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-193.jpg)"><img src="media/time/ho3d_SM2-193.webp" alt=""><span>F193</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-101.jpg)"><img src="media/time/ho3d_SM2-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-110.jpg)"><img src="media/time/ho3d_SM2-110.webp" alt=""><span>F110</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-124.jpg)"><img src="media/time/ho3d_SM2-124.webp" alt=""><span>F124</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-139.jpg)"><img src="media/time/ho3d_SM2-139.webp" alt=""><span>F139</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-151.jpg)"><img src="media/time/ho3d_SM2-151.webp" alt=""><span>F151</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-161.jpg)"><img src="media/time/ho3d_SM2-161.webp" alt=""><span>F161</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-172.jpg)"><img src="media/time/ho3d_SM2-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-193.jpg)"><img src="media/time/ho3d_SM2-193.webp" alt=""><span>F193</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-101.jpg)"><img src="media/time/ho3d_SM2-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-110.jpg)"><img src="media/time/ho3d_SM2-110.webp" alt=""><span>F110</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-124.jpg)"><img src="media/time/ho3d_SM2-124.webp" alt=""><span>F124</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-139.jpg)"><img src="media/time/ho3d_SM2-139.webp" alt=""><span>F139</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-151.jpg)"><img src="media/time/ho3d_SM2-151.webp" alt=""><span>F151</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-161.jpg)"><img src="media/time/ho3d_SM2-161.webp" alt=""><span>F161</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-172.jpg)"><img src="media/time/ho3d_SM2-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SM2-193.jpg)"><img src="media/time/ho3d_SM2-193.webp" alt=""><span>F193</span></div>
+</div>
+<div class="strip scissors" style="--w:100.000000%;--x:0.000000%;--y:41.764706%">
+<div class="sample" style="--photo:url(media/time/scissors-000.jpg)"><img src="media/time/scissors-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-013.jpg)"><img src="media/time/scissors-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-024.jpg)"><img src="media/time/scissors-024.webp" alt=""><span>F024</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-040.jpg)"><img src="media/time/scissors-040.webp" alt=""><span>F040</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-055.jpg)"><img src="media/time/scissors-055.webp" alt=""><span>F055</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-087.jpg)"><img src="media/time/scissors-087.webp" alt=""><span>F087</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-000.jpg)"><img src="media/time/scissors-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-013.jpg)"><img src="media/time/scissors-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-024.jpg)"><img src="media/time/scissors-024.webp" alt=""><span>F024</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-040.jpg)"><img src="media/time/scissors-040.webp" alt=""><span>F040</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-055.jpg)"><img src="media/time/scissors-055.webp" alt=""><span>F055</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-087.jpg)"><img src="media/time/scissors-087.webp" alt=""><span>F087</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-000.jpg)"><img src="media/time/scissors-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-013.jpg)"><img src="media/time/scissors-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-024.jpg)"><img src="media/time/scissors-024.webp" alt=""><span>F024</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-040.jpg)"><img src="media/time/scissors-040.webp" alt=""><span>F040</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-055.jpg)"><img src="media/time/scissors-055.webp" alt=""><span>F055</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-087.jpg)"><img src="media/time/scissors-087.webp" alt=""><span>F087</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-000.jpg)"><img src="media/time/scissors-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-013.jpg)"><img src="media/time/scissors-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-024.jpg)"><img src="media/time/scissors-024.webp" alt=""><span>F024</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-040.jpg)"><img src="media/time/scissors-040.webp" alt=""><span>F040</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-055.jpg)"><img src="media/time/scissors-055.webp" alt=""><span>F055</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-087.jpg)"><img src="media/time/scissors-087.webp" alt=""><span>F087</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-000.jpg)"><img src="media/time/scissors-000.webp" alt=""><span>F000</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-013.jpg)"><img src="media/time/scissors-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-024.jpg)"><img src="media/time/scissors-024.webp" alt=""><span>F024</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-040.jpg)"><img src="media/time/scissors-040.webp" alt=""><span>F040</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-055.jpg)"><img src="media/time/scissors-055.webp" alt=""><span>F055</span></div>
+<div class="sample" style="--photo:url(media/time/scissors-087.jpg)"><img src="media/time/scissors-087.webp" alt=""><span>F087</span></div>
+</div>
+<div class="strip dx_153659" style="--w:253.968254%;--x:68.041237%;--y:21.111111%">
+<div class="sample" style="--photo:url(media/time/dx_153659-014.jpg)"><img src="media/time/dx_153659-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-017.jpg)"><img src="media/time/dx_153659-017.webp" alt=""><span>F017</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-020.jpg)"><img src="media/time/dx_153659-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-023.jpg)"><img src="media/time/dx_153659-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-026.jpg)"><img src="media/time/dx_153659-026.webp" alt=""><span>F026</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-029.jpg)"><img src="media/time/dx_153659-029.webp" alt=""><span>F029</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-032.jpg)"><img src="media/time/dx_153659-032.webp" alt=""><span>F032</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-035.jpg)"><img src="media/time/dx_153659-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-014.jpg)"><img src="media/time/dx_153659-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-017.jpg)"><img src="media/time/dx_153659-017.webp" alt=""><span>F017</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-020.jpg)"><img src="media/time/dx_153659-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-023.jpg)"><img src="media/time/dx_153659-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-026.jpg)"><img src="media/time/dx_153659-026.webp" alt=""><span>F026</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-029.jpg)"><img src="media/time/dx_153659-029.webp" alt=""><span>F029</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-032.jpg)"><img src="media/time/dx_153659-032.webp" alt=""><span>F032</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-035.jpg)"><img src="media/time/dx_153659-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-014.jpg)"><img src="media/time/dx_153659-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-017.jpg)"><img src="media/time/dx_153659-017.webp" alt=""><span>F017</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-020.jpg)"><img src="media/time/dx_153659-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-023.jpg)"><img src="media/time/dx_153659-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-026.jpg)"><img src="media/time/dx_153659-026.webp" alt=""><span>F026</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-029.jpg)"><img src="media/time/dx_153659-029.webp" alt=""><span>F029</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-032.jpg)"><img src="media/time/dx_153659-032.webp" alt=""><span>F032</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-035.jpg)"><img src="media/time/dx_153659-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-014.jpg)"><img src="media/time/dx_153659-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-017.jpg)"><img src="media/time/dx_153659-017.webp" alt=""><span>F017</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-020.jpg)"><img src="media/time/dx_153659-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-023.jpg)"><img src="media/time/dx_153659-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-026.jpg)"><img src="media/time/dx_153659-026.webp" alt=""><span>F026</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-029.jpg)"><img src="media/time/dx_153659-029.webp" alt=""><span>F029</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-032.jpg)"><img src="media/time/dx_153659-032.webp" alt=""><span>F032</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-035.jpg)"><img src="media/time/dx_153659-035.webp" alt=""><span>F035</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-014.jpg)"><img src="media/time/dx_153659-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-017.jpg)"><img src="media/time/dx_153659-017.webp" alt=""><span>F017</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-020.jpg)"><img src="media/time/dx_153659-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-023.jpg)"><img src="media/time/dx_153659-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-026.jpg)"><img src="media/time/dx_153659-026.webp" alt=""><span>F026</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-029.jpg)"><img src="media/time/dx_153659-029.webp" alt=""><span>F029</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-032.jpg)"><img src="media/time/dx_153659-032.webp" alt=""><span>F032</span></div>
+<div class="sample" style="--photo:url(media/time/dx_153659-035.jpg)"><img src="media/time/dx_153659-035.webp" alt=""><span>F035</span></div>
+</div>
+<div class="strip coin" style="--w:224.848485%;--x:0.606796%;--y:54.255319%">
+<div class="sample" style="--photo:url(media/time/coin-013.jpg)"><img src="media/time/coin-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/coin-014.jpg)"><img src="media/time/coin-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/coin-016.jpg)"><img src="media/time/coin-016.webp" alt=""><span>F016</span></div>
+<div class="sample" style="--photo:url(media/time/coin-018.jpg)"><img src="media/time/coin-018.webp" alt=""><span>F018</span></div>
+<div class="sample" style="--photo:url(media/time/coin-020.jpg)"><img src="media/time/coin-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/coin-021.jpg)"><img src="media/time/coin-021.webp" alt=""><span>F021</span></div>
+<div class="sample" style="--photo:url(media/time/coin-023.jpg)"><img src="media/time/coin-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/coin-025.jpg)"><img src="media/time/coin-025.webp" alt=""><span>F025</span></div>
+<div class="sample" style="--photo:url(media/time/coin-013.jpg)"><img src="media/time/coin-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/coin-014.jpg)"><img src="media/time/coin-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/coin-016.jpg)"><img src="media/time/coin-016.webp" alt=""><span>F016</span></div>
+<div class="sample" style="--photo:url(media/time/coin-018.jpg)"><img src="media/time/coin-018.webp" alt=""><span>F018</span></div>
+<div class="sample" style="--photo:url(media/time/coin-020.jpg)"><img src="media/time/coin-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/coin-021.jpg)"><img src="media/time/coin-021.webp" alt=""><span>F021</span></div>
+<div class="sample" style="--photo:url(media/time/coin-023.jpg)"><img src="media/time/coin-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/coin-025.jpg)"><img src="media/time/coin-025.webp" alt=""><span>F025</span></div>
+<div class="sample" style="--photo:url(media/time/coin-013.jpg)"><img src="media/time/coin-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/coin-014.jpg)"><img src="media/time/coin-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/coin-016.jpg)"><img src="media/time/coin-016.webp" alt=""><span>F016</span></div>
+<div class="sample" style="--photo:url(media/time/coin-018.jpg)"><img src="media/time/coin-018.webp" alt=""><span>F018</span></div>
+<div class="sample" style="--photo:url(media/time/coin-020.jpg)"><img src="media/time/coin-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/coin-021.jpg)"><img src="media/time/coin-021.webp" alt=""><span>F021</span></div>
+<div class="sample" style="--photo:url(media/time/coin-023.jpg)"><img src="media/time/coin-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/coin-025.jpg)"><img src="media/time/coin-025.webp" alt=""><span>F025</span></div>
+<div class="sample" style="--photo:url(media/time/coin-013.jpg)"><img src="media/time/coin-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/coin-014.jpg)"><img src="media/time/coin-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/coin-016.jpg)"><img src="media/time/coin-016.webp" alt=""><span>F016</span></div>
+<div class="sample" style="--photo:url(media/time/coin-018.jpg)"><img src="media/time/coin-018.webp" alt=""><span>F018</span></div>
+<div class="sample" style="--photo:url(media/time/coin-020.jpg)"><img src="media/time/coin-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/coin-021.jpg)"><img src="media/time/coin-021.webp" alt=""><span>F021</span></div>
+<div class="sample" style="--photo:url(media/time/coin-023.jpg)"><img src="media/time/coin-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/coin-025.jpg)"><img src="media/time/coin-025.webp" alt=""><span>F025</span></div>
+<div class="sample" style="--photo:url(media/time/coin-013.jpg)"><img src="media/time/coin-013.webp" alt=""><span>F013</span></div>
+<div class="sample" style="--photo:url(media/time/coin-014.jpg)"><img src="media/time/coin-014.webp" alt=""><span>F014</span></div>
+<div class="sample" style="--photo:url(media/time/coin-016.jpg)"><img src="media/time/coin-016.webp" alt=""><span>F016</span></div>
+<div class="sample" style="--photo:url(media/time/coin-018.jpg)"><img src="media/time/coin-018.webp" alt=""><span>F018</span></div>
+<div class="sample" style="--photo:url(media/time/coin-020.jpg)"><img src="media/time/coin-020.webp" alt=""><span>F020</span></div>
+<div class="sample" style="--photo:url(media/time/coin-021.jpg)"><img src="media/time/coin-021.webp" alt=""><span>F021</span></div>
+<div class="sample" style="--photo:url(media/time/coin-023.jpg)"><img src="media/time/coin-023.webp" alt=""><span>F023</span></div>
+<div class="sample" style="--photo:url(media/time/coin-025.jpg)"><img src="media/time/coin-025.webp" alt=""><span>F025</span></div>
+</div>
+<div class="strip ho3d_SS1" style="--w:133.333333%;--x:58.750000%;--y:56.250000%">
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-101.jpg)"><img src="media/time/ho3d_SS1-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-114.jpg)"><img src="media/time/ho3d_SS1-114.webp" alt=""><span>F114</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-127.jpg)"><img src="media/time/ho3d_SS1-127.webp" alt=""><span>F127</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-138.jpg)"><img src="media/time/ho3d_SS1-138.webp" alt=""><span>F138</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-149.jpg)"><img src="media/time/ho3d_SS1-149.webp" alt=""><span>F149</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-158.jpg)"><img src="media/time/ho3d_SS1-158.webp" alt=""><span>F158</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-172.jpg)"><img src="media/time/ho3d_SS1-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-194.jpg)"><img src="media/time/ho3d_SS1-194.webp" alt=""><span>F194</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-101.jpg)"><img src="media/time/ho3d_SS1-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-114.jpg)"><img src="media/time/ho3d_SS1-114.webp" alt=""><span>F114</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-127.jpg)"><img src="media/time/ho3d_SS1-127.webp" alt=""><span>F127</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-138.jpg)"><img src="media/time/ho3d_SS1-138.webp" alt=""><span>F138</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-149.jpg)"><img src="media/time/ho3d_SS1-149.webp" alt=""><span>F149</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-158.jpg)"><img src="media/time/ho3d_SS1-158.webp" alt=""><span>F158</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-172.jpg)"><img src="media/time/ho3d_SS1-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-194.jpg)"><img src="media/time/ho3d_SS1-194.webp" alt=""><span>F194</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-101.jpg)"><img src="media/time/ho3d_SS1-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-114.jpg)"><img src="media/time/ho3d_SS1-114.webp" alt=""><span>F114</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-127.jpg)"><img src="media/time/ho3d_SS1-127.webp" alt=""><span>F127</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-138.jpg)"><img src="media/time/ho3d_SS1-138.webp" alt=""><span>F138</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-149.jpg)"><img src="media/time/ho3d_SS1-149.webp" alt=""><span>F149</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-158.jpg)"><img src="media/time/ho3d_SS1-158.webp" alt=""><span>F158</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-172.jpg)"><img src="media/time/ho3d_SS1-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-194.jpg)"><img src="media/time/ho3d_SS1-194.webp" alt=""><span>F194</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-101.jpg)"><img src="media/time/ho3d_SS1-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-114.jpg)"><img src="media/time/ho3d_SS1-114.webp" alt=""><span>F114</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-127.jpg)"><img src="media/time/ho3d_SS1-127.webp" alt=""><span>F127</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-138.jpg)"><img src="media/time/ho3d_SS1-138.webp" alt=""><span>F138</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-149.jpg)"><img src="media/time/ho3d_SS1-149.webp" alt=""><span>F149</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-158.jpg)"><img src="media/time/ho3d_SS1-158.webp" alt=""><span>F158</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-172.jpg)"><img src="media/time/ho3d_SS1-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-194.jpg)"><img src="media/time/ho3d_SS1-194.webp" alt=""><span>F194</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-101.jpg)"><img src="media/time/ho3d_SS1-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-114.jpg)"><img src="media/time/ho3d_SS1-114.webp" alt=""><span>F114</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-127.jpg)"><img src="media/time/ho3d_SS1-127.webp" alt=""><span>F127</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-138.jpg)"><img src="media/time/ho3d_SS1-138.webp" alt=""><span>F138</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-149.jpg)"><img src="media/time/ho3d_SS1-149.webp" alt=""><span>F149</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-158.jpg)"><img src="media/time/ho3d_SS1-158.webp" alt=""><span>F158</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-172.jpg)"><img src="media/time/ho3d_SS1-172.webp" alt=""><span>F172</span></div>
+<div class="sample" style="--photo:url(media/time/ho3d_SS1-194.jpg)"><img src="media/time/ho3d_SS1-194.webp" alt=""><span>F194</span></div>
+</div>
+<div class="strip card" style="--w:116.363636%;--x:50.000000%;--y:8.888889%">
+<div class="sample" style="--photo:url(media/time/card-085.jpg)"><img src="media/time/card-085.webp" alt=""><span>F085</span></div>
+<div class="sample" style="--photo:url(media/time/card-090.jpg)"><img src="media/time/card-090.webp" alt=""><span>F090</span></div>
+<div class="sample" style="--photo:url(media/time/card-098.jpg)"><img src="media/time/card-098.webp" alt=""><span>F098</span></div>
+<div class="sample" style="--photo:url(media/time/card-101.jpg)"><img src="media/time/card-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/card-103.jpg)"><img src="media/time/card-103.webp" alt=""><span>F103</span></div>
+<div class="sample" style="--photo:url(media/time/card-106.jpg)"><img src="media/time/card-106.webp" alt=""><span>F106</span></div>
+<div class="sample" style="--photo:url(media/time/card-118.jpg)"><img src="media/time/card-118.webp" alt=""><span>F118</span></div>
+<div class="sample" style="--photo:url(media/time/card-120.jpg)"><img src="media/time/card-120.webp" alt=""><span>F120</span></div>
+<div class="sample" style="--photo:url(media/time/card-085.jpg)"><img src="media/time/card-085.webp" alt=""><span>F085</span></div>
+<div class="sample" style="--photo:url(media/time/card-090.jpg)"><img src="media/time/card-090.webp" alt=""><span>F090</span></div>
+<div class="sample" style="--photo:url(media/time/card-098.jpg)"><img src="media/time/card-098.webp" alt=""><span>F098</span></div>
+<div class="sample" style="--photo:url(media/time/card-101.jpg)"><img src="media/time/card-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/card-103.jpg)"><img src="media/time/card-103.webp" alt=""><span>F103</span></div>
+<div class="sample" style="--photo:url(media/time/card-106.jpg)"><img src="media/time/card-106.webp" alt=""><span>F106</span></div>
+<div class="sample" style="--photo:url(media/time/card-118.jpg)"><img src="media/time/card-118.webp" alt=""><span>F118</span></div>
+<div class="sample" style="--photo:url(media/time/card-120.jpg)"><img src="media/time/card-120.webp" alt=""><span>F120</span></div>
+<div class="sample" style="--photo:url(media/time/card-085.jpg)"><img src="media/time/card-085.webp" alt=""><span>F085</span></div>
+<div class="sample" style="--photo:url(media/time/card-090.jpg)"><img src="media/time/card-090.webp" alt=""><span>F090</span></div>
+<div class="sample" style="--photo:url(media/time/card-098.jpg)"><img src="media/time/card-098.webp" alt=""><span>F098</span></div>
+<div class="sample" style="--photo:url(media/time/card-101.jpg)"><img src="media/time/card-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/card-103.jpg)"><img src="media/time/card-103.webp" alt=""><span>F103</span></div>
+<div class="sample" style="--photo:url(media/time/card-106.jpg)"><img src="media/time/card-106.webp" alt=""><span>F106</span></div>
+<div class="sample" style="--photo:url(media/time/card-118.jpg)"><img src="media/time/card-118.webp" alt=""><span>F118</span></div>
+<div class="sample" style="--photo:url(media/time/card-120.jpg)"><img src="media/time/card-120.webp" alt=""><span>F120</span></div>
+<div class="sample" style="--photo:url(media/time/card-085.jpg)"><img src="media/time/card-085.webp" alt=""><span>F085</span></div>
+<div class="sample" style="--photo:url(media/time/card-090.jpg)"><img src="media/time/card-090.webp" alt=""><span>F090</span></div>
+<div class="sample" style="--photo:url(media/time/card-098.jpg)"><img src="media/time/card-098.webp" alt=""><span>F098</span></div>
+<div class="sample" style="--photo:url(media/time/card-101.jpg)"><img src="media/time/card-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/card-103.jpg)"><img src="media/time/card-103.webp" alt=""><span>F103</span></div>
+<div class="sample" style="--photo:url(media/time/card-106.jpg)"><img src="media/time/card-106.webp" alt=""><span>F106</span></div>
+<div class="sample" style="--photo:url(media/time/card-118.jpg)"><img src="media/time/card-118.webp" alt=""><span>F118</span></div>
+<div class="sample" style="--photo:url(media/time/card-120.jpg)"><img src="media/time/card-120.webp" alt=""><span>F120</span></div>
+<div class="sample" style="--photo:url(media/time/card-085.jpg)"><img src="media/time/card-085.webp" alt=""><span>F085</span></div>
+<div class="sample" style="--photo:url(media/time/card-090.jpg)"><img src="media/time/card-090.webp" alt=""><span>F090</span></div>
+<div class="sample" style="--photo:url(media/time/card-098.jpg)"><img src="media/time/card-098.webp" alt=""><span>F098</span></div>
+<div class="sample" style="--photo:url(media/time/card-101.jpg)"><img src="media/time/card-101.webp" alt=""><span>F101</span></div>
+<div class="sample" style="--photo:url(media/time/card-103.jpg)"><img src="media/time/card-103.webp" alt=""><span>F103</span></div>
+<div class="sample" style="--photo:url(media/time/card-106.jpg)"><img src="media/time/card-106.webp" alt=""><span>F106</span></div>
+<div class="sample" style="--photo:url(media/time/card-118.jpg)"><img src="media/time/card-118.webp" alt=""><span>F118</span></div>
+<div class="sample" style="--photo:url(media/time/card-120.jpg)"><img src="media/time/card-120.webp" alt=""><span>F120</span></div>
+</div>
+</div>
+<div class="banner">
+<h1>HOI-GPT</h1>
+<h2>Agentic 4D Hand-Object Reconstruction</h2>
+<p class="intro">HOI-GPT reconstructs 4D interactions from a single RGB video, tracking 3D motion and changes in contact over time.</p>
+<ul>
+<li><svg><use href="#camera"/></svg><div>We introduce HOI-GPT, <strong>the first agent-directed framework</strong> that brings closed-loop multimodal reasoning into 4D HOI reconstruction with approximate object proxies.</div></li>
+<li><svg><use href="#cube"/></svg><div>We develop <strong>feedback-driven geometric correction</strong>, linking agentic diagnosis and targeted tool execution with outcome verification and iterative revision.</div></li>
+<li><svg><use href="#orbit"/></svg><div>We propose <strong>phase-adaptive temporal reconstruction</strong> that combines contact-preserving alignment during stable grasps with visual and contact-guided tracking during dynamic transitions.</div></li>
+</ul>
+<div class="actions">
+<a href="https://arxiv.org/pdf/2612.11062" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Paper</a>
+<button id="watch"><svg><use href="#play"/></svg>Video</button>
+<a href="#citation"><svg><use href="#cite"/></svg>BibTeX</a>
+<a class="live" href="#interactive"><svg><use href="#cube"/></svg>Interactive 3D</a>
+</div>
+</div>
+<button id="motion" aria-label="Pause background" title="Pause background"><svg><use href="#pause"/></svg></button>
+</header>
+<main>
+<div class="byline">
+<div class="names"><span>Dinglong Fang<sup>1</sup></span><span>Jingcheng Zheng<sup>1</sup></span><span>Hao Zhu<sup>1</sup></span><span>Jiemin Fang<sup>2</sup></span><span>Xiao-Xiao Long<sup>1</sup></span></div>
+<div class="org"><span><sup>1</sup> Nanjing University</span><span><sup>2</sup> Huawei</span></div>
+<span class="tag">Research preprint</span>
+</div>
+<div class="paper">
+<p class="brief"><strong>TL;DR</strong> HOI-GPT uses <em>visual feedback</em> to correct a 3D grasp and track it as contact shifts between fingers.</p>
+<figure class="teaser">
+<video src="media/teaser.mp4?v=3" muted playsinline poster="media/teaser.webp?v=3" aria-label="Input videos and reconstructions of pen, scissors, coin and card manipulation"></video>
+<button class="teaserToggle" title="Play examples" aria-label="Play examples"><svg><use href="#play"/></svg></button>
+</figure>
+<section><h2>Abstract</h2>
+<p>Reconstructing 4D hand-object interactions from monocular video remains challenging due to severe occlusions, motion blur, rapidly changing contact states, and imperfect object geometry. Existing methods often rely on predefined optimization objectives and stable-contact assumptions, making them vulnerable to ambiguous visual observations and highly dynamic interactions. We introduce HOI-GPT, the first agentic framework that places a multimodal agent directly in the loop of 4D hand-object interaction reconstruction. Unlike conventional pipelines that follow fixed optimization procedures, HOI-GPT reformulates reconstruction as an adaptive, feedback-driven process of reasoning, geometric correction, and verification. HOI-GPT integrates visual-geometric reasoning, feedback-driven reconstruction refinement, and phase-adaptive temporal tracking, enabling robust reconstruction even under dynamic contacts and imperfect object geometry. Experiments on DexYCB, HO3D-v3, and challenging in-the-wild videos demonstrate improved contact consistency and robustness to imperfect object geometry and highly dynamic manipulations.</p>
+</section>
+<section id="interactive"><h2>Interactive 3D Visualization</h2>
+<p class="center">Watch each reconstruction alongside the input video, or switch to 3D to inspect the contact from another angle.</p>
+<div id="gallery"></div>
+<div id="home"><div id="viewer" class="film-mode">
+<div class="switch" role="group" aria-label="Viewing mode">
+<button id="renderMode" aria-pressed="true">Demo video</button>
+<button id="meshMode" aria-pressed="false">Interactive 3D</button>
+</div>
+<video id="original" controls playsinline muted preload="metadata" aria-label="Original demo reconstruction and input"></video>
+<div class="stage">
+<div class="model" tabindex="0" role="group" aria-label="3D reconstruction. Drag or use arrow keys to rotate.">
+<span id="poster" role="status">Loading 3D view…</span>
+</div>
+<div class="hint"><svg><use href="#orbit"/></svg>Drag to rotate</div>
+</div>
+<div class="controller">
+<button id="toggle" aria-label="Play reconstruction" title="Play reconstruction"><svg><use href="#play"/></svg></button>
+<input id="scrub" type="range" min="0" max="143" value="0" aria-label="Reconstruction frame">
+<output for="scrub">001 / 144</output><i></i>
+<button id="resetView" aria-label="Reset view" title="Reset view"><svg><use href="#reset"/></svg></button>
+<button id="expandView" aria-label="Expand 3D viewer" title="Expand 3D viewer"><svg><use href="#expand"/></svg></button>
+</div>
+</div></div>
+<p id="detail" class="center"></p>
+</section>
+<section id="method"><h2>How HOI-GPT Works</h2>
+<h3>Reconstructing a grasp</h3>
+<p>We initialize the hand from video, align its depth and select anchor frames. At an anchor, the agent pairs contact regions on the hand with surface patches on an object mesh. Geometric tools align the hand as a whole, then refine individual fingers. The agent reviews the new views and measurements to decide whether another correction is needed.</p>
+<figure class="diagram"><a href="media/method.webp" target="_blank" rel="noopener"><img loading="lazy" src="media/method.webp" alt="Pipeline from RGB and an object proxy through contact assignment, root alignment, finger refinement and temporal tracking"></a>
+<figcaption>The reconstruction loop and its two tracking modes. Select the diagram to enlarge it.</figcaption></figure>
+<h3>Following changes in contact</h3>
+<p>While the grip is stable, we align the contact regions directly to the anchor using weighted rigid alignment. During a transition, such as a pen rolling across the middle finger, we update the object pose from the previous frame using image correspondences, contact distances and depth ordering.</p>
+</section>
+<section id="qualitative"><h2>Qualitative Results</h2>
+<div class="switch"><button data-reel="wild">In the wild</button><button data-reel="ho3d">HO3D-v3</button><button data-reel="dexycb">DexYCB</button></div>
+<p class="center" id="caption"></p>
+<video id="reel" controls muted playsinline preload="none" aria-label="Qualitative results"></video>
+</section>
+<section id="results"><h2>Quantitative Results</h2>
+<p>We evaluate hand pose, hand–object alignment, contact consistency, object pose and penetration using ground-truth object meshes. The table reports the corresponding results from Table 1 of the paper.</p>
+<div class="switch"><button data-dataset="0">DexYCB</button><button data-dataset="1">HO3D-v3</button></div>
+<div class="overflow"><table><thead><tr><th>Method</th><th>MPJPE ↓<small>mm</small></th><th>CD<sub>h</sub> ↓<small>cm²</small></th><th>TC-F1 ↑<small>%</small></th><th>ADD-S ↓<small>mm</small></th><th>PR ↓<small>%</small></th></tr></thead><tbody></tbody></table></div>
+<p class="center" id="finding" aria-live="polite"></p>
+</section>
+<section id="citation"><div class="heading"><h2>BibTeX</h2><button id="copyText"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+<pre><code>@misc{fang2026hoigpt,
+  title  = {{HOI-GPT}: Agentic 4D Hand-Object Reconstruction},
+  author = {Fang, Dinglong and Zheng, Jingcheng and Zhu, Hao
+            and Fang, Jiemin and Long, Xiao-Xiao},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre></section>
+<footer>Page design inspired by <a href="https://agile-hoi.github.io/" target="_blank" rel="noopener">AGILE</a>.</footer>
+</div></main>
+<dialog id="movie" aria-label="HOI-GPT project video"><button class="finish" aria-label="Close video"><svg><use href="#close"/></svg></button><video controls playsinline preload="none" src="media/film.mp4"></video></dialog>
+<dialog id="details" aria-labelledby="demoTitle"><button class="finish" aria-label="Close viewer"><svg><use href="#close"/></svg></button><h2 id="demoTitle"></h2><div id="big"></div><p id="description"></p></dialog>
+</body></html>
